@@ -1,0 +1,144 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * Clase para representar el registro de pesos de un bunker de granos.
+ * Implementa el cálculo de diferencia de peso automáticamente.
+ */
+public class RegistroPesoBunker {
+
+    // --- Atributos de Identificación y Fecha ---
+    private LocalDate fecha;
+    private String dia;
+    private int numeroBunker;
+    
+    // --- Pesos en Libras con el esquema: (Peso Específico, Peso Asignado, Diferencia Calculada) ---
+    // Sorba Fina
+    private double sorbaFinaPesoEspecifico;
+    private double sorbaFinaPesoAsignado;
+    
+    // Sorba Mediana
+    private double sorbaMedianaPesoEspecifico;
+    private double sorbaMedianaPesoAsignado;
+    
+    // Sorba Larga
+    private double sorbaLargaPesoEspecifico;
+    private double sorbaLargaPesoAsignado;
+    
+    // ICW
+    private double icwPesoEspecifico;
+    private double icwPesoAsignado;
+    
+    // Hans Piker SS Over
+    private double hansPikerSSOverPesoEspecifico;
+    private double hansPikerSSOverPesoAsignado;
+    
+    // Hans Piker
+    private double hansPikerPesoEspecifico;
+    private double hansPikerPesoAsignado;
+    
+
+    // --- Constructor ---
+
+    public RegistroPesoBunker(LocalDate fecha, String dia, int numeroBunker,
+                              double sorbaFinaPE, double sorbaFinaPA,
+                              double sorbaMedianaPE, double sorbaMedianaPA,
+                              double sorbaLargaPE, double sorbaLargaPA,
+                              double icwPE, double icwPA,
+                              double hansPikerSSOverPE, double hansPikerSSOverPA,
+                              double hansPikerPE, double hansPikerPA) {
+        
+        this.fecha = fecha;
+        this.dia = dia;
+        this.numeroBunker = numeroBunker;
+        
+        this.sorbaFinaPesoEspecifico = sorbaFinaPE;
+        this.sorbaFinaPesoAsignado = sorbaFinaPA;
+        
+        this.sorbaMedianaPesoEspecifico = sorbaMedianaPE;
+        this.sorbaMedianaPesoAsignado = sorbaMedianaPA;
+        
+        this.sorbaLargaPesoEspecifico = sorbaLargaPE;
+        this.sorbaLargaPesoAsignado = sorbaLargaPA;
+        
+        this.icwPesoEspecifico = icwPE;
+        this.icwPesoAsignado = icwPA;
+        
+        this.hansPikerSSOverPesoEspecifico = hansPikerSSOverPE;
+        this.hansPikerSSOverPesoAsignado = hansPikerSSOverPA;
+        
+        this.hansPikerPesoEspecifico = hansPikerPE;
+        this.hansPikerPesoAsignado = hansPikerPA;
+    }
+    
+    // --- Métodos Getters para obtener las diferencias de peso (Columna calculada) ---
+    
+    /** Calcula la diferencia de peso para Sorba Fina. */
+    public double getSorbaFinaDiferencia() {
+        return sorbaFinaPesoEspecifico - sorbaFinaPesoAsignado;
+    }
+
+    /** Calcula la diferencia de peso para Sorba Mediana. */
+    public double getSorbaMedianaDiferencia() {
+        return sorbaMedianaPesoEspecifico - sorbaMedianaPesoAsignado;
+    }
+
+    /** Calcula la diferencia de peso para Sorba Larga. */
+    public double getSorbaLargaDiferencia() {
+        return sorbaLargaPesoEspecifico - sorbaLargaPesoAsignado;
+    }
+
+    /** Calcula la diferencia de peso para ICW. */
+    public double getICWDiferencia() {
+        return icwPesoEspecifico - icwPesoAsignado;
+    }
+
+    /** Calcula la diferencia de peso para Hans Piker SS Over. */
+    public double getHansPikerSSOverDiferencia() {
+        return hansPikerSSOverPesoEspecifico - hansPikerSSOverPesoAsignado;
+    }
+
+    /** Calcula la diferencia de peso para Hans Piker. */
+    public double getHansPikerDiferencia() {
+        return hansPikerPesoEspecifico - hansPikerPesoAsignado;
+    }
+
+    // --- Método para mostrar el registro ---
+
+    public void mostrarRegistro() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String linea = "-----------------------------------------------------------------------";
+
+        System.out.println("\n" + linea);
+        System.out.printf("| %-10s | %-10s | %-15s |\n", "FECHA", "DIA", "BUNKER NO.");
+        System.out.println(linea);
+        System.out.printf("| %-10s | %-10s | %-15d |\n", fecha.format(formatter), dia, numeroBunker);
+        System.out.println(linea);
+        
+        System.out.printf("| %-20s | %-15s | %-15s | %-15s |\n", "ITEM", "PESO ESPECÍFICO", "PESO ASIGNADO", "DIFERENCIA (Auto)");
+        System.out.println(linea);
+        
+        // Sorba Fina
+        System.out.printf("| %-20s | %-15.2f | %-15.2f | %-15.2f |\n", "SORBA FINA", sorbaFinaPesoEspecifico, sorbaFinaPesoAsignado, getSorbaFinaDiferencia());
+        // Sorba Mediana
+        System.out.printf("| %-20s | %-15.2f | %-15.2f | %-15.2f |\n", "SORBA MEDIANA", sorbaMedianaPesoEspecifico, sorbaMedianaPesoAsignado, getSorbaMedianaDiferencia());
+        // Sorba Larga
+        System.out.printf("| %-20s | %-15.2f | %-15.2f | %-15.2f |\n", "SORBA LARGA", sorbaLargaPesoEspecifico, sorbaLargaPesoAsignado, getSorbaLargaDiferencia());
+        // ICW
+        System.out.printf("| %-20s | %-15.2f | %-15.2f | %-15.2f |\n", "ICW", icwPesoEspecifico, icwPesoAsignado, getICWDiferencia());
+        // Hans Piker SS Over
+        System.out.printf("| %-20s | %-15.2f | %-15.2f | %-15.2f |\n", "HANS PIKER SS OVER", hansPikerSSOverPesoEspecifico, hansPikerSSOverPesoAsignado, getHansPikerSSOverDiferencia());
+        // Hans Piker
+        System.out.printf("| %-20s | %-15.2f | %-15.2f | %-15.2f |\n", "HANS PIKER", hansPikerPesoEspecifico, hansPikerPesoAsignado, getHansPikerDiferencia());
+
+        System.out.println(linea);
+    }
+    
+    // --- Métodos Getters y Setters básicos (opcional, pero buena práctica) ---
+    // (Omitidos para brevedad, pero se deben agregar para todos los campos si se requiere modificación externa)
+
+    public double getSorbaFinaPesoEspecifico() { return sorbaFinaPesoEspecifico; }
+    public double getSorbaFinaPesoAsignado() { return sorbaFinaPesoAsignado; }
+    public void setSorbaFinaPesoAsignado(double sorbaFinaPesoAsignado) { this.sorbaFinaPesoAsignado = sorbaFinaPesoAsignado; }
+    // ... otros getters y setters
+}
